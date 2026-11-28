@@ -1,0 +1,300 @@
+/* ==========================================================
+   Parallax & scroll-linked effects (Parallax.jsx, Showcase.jsx)
+   ========================================================== */
+
+/* Oversized image that drifts inside a clipped frame.
+   top/height are set inline from the parallax amount. */
+.m-par-img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* ---------- Statement: words light up as you scroll ---------- */
+.m-statement {
+  padding: clamp(110px, 16vw, 220px) 0;
+  background: #fff;
+}
+.m-scroll-text {
+  max-width: 1040px;
+  margin: 0 auto;
+  font-size: clamp(30px, 4.4vw, 62px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  color: var(--m-ink);
+  text-wrap: balance;
+}
+.m-scroll-hl { color: var(--m-blue); }
+
+/* ---------- Pinned product showcase ---------- */
+.m-show {
+  position: relative;
+  height: 480vh;
+  background: #030d1c;
+  color: #fff;
+}
+.m-show-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.m-show-glow {
+  position: absolute;
+  width: min(95vw, 980px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(22, 119, 255, 0.42) 0%, rgba(22, 119, 255, 0.12) 38%, transparent 66%);
+  pointer-events: none;
+}
+.m-show-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000, transparent);
+  pointer-events: none;
+}
+.m-show-product {
+  position: relative;
+  z-index: 1;
+  width: min(32vw, 400px);
+  max-height: 62vh;
+  object-fit: contain;
+  filter: drop-shadow(0 50px 80px rgba(0, 0, 0, 0.6));
+  will-change: transform;
+}
+
+.m-show-intro {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--m-nav-h) + 7vh);
+  left: 0;
+  right: 0;
+  padding: 0 24px;
+  text-align: center;
+}
+.m-show-title {
+  margin: 16px 0 0;
+  font-size: clamp(42px, 7.2vw, 104px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.m-show-feat {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: var(--m-nav-h) max(6vw, 24px) 0;
+  pointer-events: none;
+}
+.m-show-feat-right { justify-content: flex-end; }
+.m-show-feat-left { justify-content: flex-start; }
+.m-show-feat-bottom {
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 9vh;
+  text-align: center;
+}
+.m-show-feat-card { width: min(34vw, 440px); }
+.m-show-feat-bottom .m-show-feat-card { width: min(100%, 440px); }
+
+.m-show-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--m-cyan);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.m-show-feat-card h3 {
+  margin: 14px 0;
+  font-size: clamp(30px, 3.7vw, 56px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.m-show-feat-card p {
+  margin: 0;
+  color: #a9bdd6;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.6;
+}
+
+.m-show-outro {
+  position: absolute;
+  z-index: 2;
+  bottom: 9vh;
+  left: 0;
+  right: 0;
+  padding: 0 24px;
+  text-align: center;
+}
+.m-show-outro p {
+  margin: 0 0 22px;
+  font-size: clamp(26px, 3.2vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.m-show-progress {
+  position: absolute;
+  z-index: 2;
+  right: 32px;
+  top: 35vh;
+  width: 2px;
+  height: 30vh;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.m-show-progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(180deg, var(--m-cyan), var(--m-blue));
+  transform-origin: top;
+}
+
+/* Reduced-motion version: an ordinary section */
+.m-show-static {
+  padding: clamp(80px, 10vw, 140px) 0;
+  background: #030d1c;
+  color: #fff;
+  text-align: center;
+}
+.m-show-static .m-title { color: #fff; }
+.m-show-static img {
+  width: min(60vw, 320px);
+  margin: 40px auto;
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.5));
+}
+.m-show-static-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  text-align: left;
+}
+.m-show-static-grid .m-show-feat-card { width: auto; }
+.m-show-static-grid h3 { font-size: 24px; }
+
+@media (max-width: 860px) {
+  .m-show { height: 440vh; }
+  .m-show-product { width: min(62vw, 300px); max-height: 46vh; }
+  .m-show-intro { top: calc(var(--m-nav-h) + 4vh); }
+  .m-show-feat-card h3 { font-size: clamp(28px, 7.5vw, 38px); }
+  .m-show-progress { right: 14px; }
+  .m-show-static-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .m-show-static-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Home hero: pinned cinematic parallax ---------- */
+.m-hero-wrap { position: relative; background: var(--m-navy); }
+.m-hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: inherit;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+.m-hero-product-wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.m-hero-copy, .m-hero-specs { will-change: transform, opacity; }
+
+/* Large screens: the hero sticks while the scroll plays the move */
+.m-hero-wrap.is-pinned { height: 210vh; }
+.m-hero-wrap.is-pinned .m-hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  padding-top: calc(var(--m-nav-h) + clamp(16px, 4vh, 64px));
+  padding-bottom: clamp(20px, 3vh, 40px);
+}
+.m-hero-wrap.is-pinned .m-hero h1 { font-size: clamp(44px, min(6.4vw, 9vh), 84px); }
+.m-hero-wrap.is-pinned .m-hero-product { max-height: min(480px, 52vh); }
+.m-hero-wrap.is-pinned .m-hero-visual { min-height: min(420px, 50vh); }
+.m-hero-wrap.is-pinned .m-hero-specs { margin-top: clamp(16px, 4.5vh, 72px); }
+
+/* ---------- Inner pages ---------- */
+/* Grid cell that drifts with its column; the card inside fills the cell */
+.m-drift { display: grid; min-width: 0; }
+@media (max-width: 1024px) {
+  .m-drift:has(> .m-location-link) { grid-column: 1 / -1; }
+}
+
+/* Depth layers inside product stages */
+.m-layer-fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.m-layer-center {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* Step flow: a line that draws itself over the dashed track */
+.m-flow-line {
+  position: absolute;
+  top: 30px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--m-blue), var(--m-cyan));
+  transform-origin: left center;
+  list-style: none;
+}
+.m-flow-step { z-index: 1; }
+@media (max-width: 1024px) { .m-flow-4 .m-flow-line { display: none; } }
+@media (max-width: 860px) { .m-flow-3 .m-flow-line { display: none; } }
+
+/* CTA band: moving ring + light sweep replace the static ring */
+.m-cta { will-change: transform; }
+.m-cta::before { content: none; }
+.m-cta-ring {
+  position: absolute;
+  right: -80px;
+  bottom: -120px;
+  width: 360px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 40px rgba(255, 255, 255, 0.04), 0 0 0 80px rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+.m-cta-glow {
+  position: absolute;
+  inset: -60% 15%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), transparent);
+  pointer-events: none;
+}

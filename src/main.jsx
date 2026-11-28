@@ -5,6 +5,9 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./index.css";
 import "./polish.css";
+import "./modern.css";
+import "./pages.css";
+import "./parallax.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
