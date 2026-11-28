@@ -8,6 +8,7 @@ import "./polish.css";
 import "./modern.css";
 import "./pages.css";
 import "./parallax.css";
+import "./theme.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

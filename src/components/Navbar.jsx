@@ -11,6 +11,7 @@ import {
   Hotel,
 } from "lucide-react";
 import ContactModal from "./ContactModal";
+import ThemeToggle from "./ThemeToggle";
 
 const solutionLinks = [
   { label: "Apartments", to: "/apartments", icon: Building2, hint: "Unit-level metering for residential blocks" },
@@ -94,17 +95,6 @@ export default function Navbar() {
         />
       </Link>
 
-      <button
-        className="menu-toggle"
-        type="button"
-        aria-label={open ? "Close menu" : "Open menu"}
-        aria-expanded={open}
-        aria-controls="primary-navigation"
-        onClick={() => setOpen(!open)}
-      >
-        {open ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
       <nav
         id="primary-navigation"
         className={open ? "nav-links open" : "nav-links"}
@@ -161,6 +151,20 @@ export default function Navbar() {
           <ArrowUpRight size={16} />
         </button>
       </nav>
+
+      <div className="m-nav-tools">
+        <ThemeToggle />
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="primary-navigation"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
 
       <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
     </header>

@@ -647,11 +647,6 @@ button.nav-cta {
   cursor: not-allowed;
 }
 
-.cm-status {
-  margin: 14px 0 0;
-  font-size: 14px;
-}
-
 @keyframes cm-fade {
   from { opacity: 0; }
   to { opacity: 1; }

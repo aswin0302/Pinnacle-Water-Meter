@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, Send } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { X, Send, Loader2 } from "lucide-react";
+import SubmitResult from "./SubmitResult";
 
 const initialForm = {
   name: "",
@@ -13,15 +15,20 @@ const initialForm = {
 
 export default function ContactModal({ isOpen, onClose }) {
   const [formData, setFormData] = useState(initialForm);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState("");
-  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // Closing always brings the next visit back to a fresh form view
+  const close = () => {
+    onClose();
+    setStatus("idle");
+  };
 
   useEffect(() => {
     if (!isOpen) return undefined;
 
     const onKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") close();
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -32,7 +39,7 @@ export default function ContactModal({ isOpen, onClose }) {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!isOpen) return null;
 
@@ -43,8 +50,8 @@ export default function ContactModal({ isOpen, onClose }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setIsSubmitting(true);
-    setSubmitMessage("");
+    setStatus("sending");
+    setErrorMessage("");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -63,22 +70,15 @@ export default function ContactModal({ isOpen, onClose }) {
       const result = await response.json();
 
       if (result.success) {
-        setSubmitSuccess(true);
-        setSubmitMessage("Thank you! Your enquiry has been submitted successfully.");
+        setStatus("success");
         setFormData(initialForm);
       } else {
-        setSubmitSuccess(false);
-        setSubmitMessage(
-          result.message || "Unable to submit your enquiry. Please try again."
-        );
+        setStatus("error");
+        setErrorMessage(result.message || "Unable to submit your enquiry. Please try again.");
       }
     } catch {
-      setSubmitSuccess(false);
-      setSubmitMessage(
-        "Something went wrong. Please check your internet connection and try again."
-      );
-    } finally {
-      setIsSubmitting(false);
+      setStatus("error");
+      setErrorMessage("Please check your internet connection and try again.");
     }
   };
 
@@ -86,24 +86,55 @@ export default function ContactModal({ isOpen, onClose }) {
     <div
       className="cm-overlay"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) close();
       }}
     >
       <div
         className="cm-dialog"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="cm-title"
+        aria-labelledby={status === "success" || status === "error" ? "cm-result-title" : "cm-title"}
       >
         <button
           type="button"
           className="cm-close"
           aria-label="Close"
-          onClick={onClose}
+          onClick={close}
         >
           <X size={20} />
         </button>
 
+        <AnimatePresence mode="wait" initial={false}>
+        {status === "success" || status === "error" ? (
+          <SubmitResult
+            key={status}
+            type={status}
+            titleId="cm-result-title"
+            title={status === "success" ? "Enquiry sent!" : "Your enquiry wasn't sent"}
+            message={
+              status === "success"
+                ? "Thank you for reaching out. We've received your enquiry and our team will get back to you."
+                : errorMessage
+            }
+            primary={
+              status === "success"
+                ? { label: "Done", onClick: close }
+                : { label: "Try again", onClick: () => setStatus("idle") }
+            }
+            secondary={
+              status === "success"
+                ? { label: "Send another enquiry", onClick: () => setStatus("idle") }
+                : { label: "Close", onClick: close }
+            }
+          />
+        ) : (
+        <motion.div
+          key="form"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.25 }}
+        >
         <span className="cm-eyebrow">GET IN TOUCH</span>
         <h3 id="cm-title">Send us an enquiry</h3>
         <p className="cm-sub">Fields marked with * are required.</p>
@@ -192,22 +223,21 @@ export default function ContactModal({ isOpen, onClose }) {
             </div>
           </div>
 
-          <button type="submit" className="cm-submit" disabled={isSubmitting}>
-            {isSubmitting ? "Sending..." : "Submit Enquiry"}
-            <Send size={17} />
+          <button type="submit" className="cm-submit" disabled={status === "sending"}>
+            {status === "sending" ? (
+              <>
+                <Loader2 size={17} className="m-spin" /> Sending…
+              </>
+            ) : (
+              <>
+                Submit Enquiry <Send size={17} />
+              </>
+            )}
           </button>
-
-          {submitMessage && (
-            <p
-              className="cm-status"
-              role="status"
-              aria-live="polite"
-              style={{ color: submitSuccess ? "#16803c" : "#c62828" }}
-            >
-              {submitMessage}
-            </p>
-          )}
         </form>
+        </motion.div>
+        )}
+        </AnimatePresence>
       </div>
     </div>,
     document.body

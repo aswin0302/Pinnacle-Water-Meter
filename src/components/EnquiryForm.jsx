@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Send, Loader2 } from "lucide-react";
+import SubmitResult from "./SubmitResult";
 
 const SUBJECTS = ["Product Enquiry", "Technical Support", "Bulk Order", "Project Discussion", "Other"];
 
@@ -38,20 +39,23 @@ export default function EnquiryForm({ source = "Website enquiry", withSubject = 
       }
     } catch {
       setStatus("error");
-      setError("Something went wrong. Please check your connection and try again.");
+      setError("Please check your internet connection and try again.");
     }
   };
 
-  if (status === "success") {
+  if (status === "success" || status === "error") {
+    const ok = status === "success";
     return (
-      <div className="m-form-success" role="status">
-        <CheckCircle2 size={44} />
-        <h3>Thank you, your enquiry is on its way.</h3>
-        <p>Our team will get back to you shortly.</p>
-        <button type="button" className="m-btn m-btn-outline" onClick={() => setStatus("idle")}>
-          Send another enquiry
-        </button>
-      </div>
+      <SubmitResult
+        type={status}
+        title={ok ? "Enquiry sent!" : "Your enquiry wasn't sent"}
+        message={
+          ok
+            ? "Thank you for reaching out. We've received your enquiry and our team will get back to you."
+            : error
+        }
+        primary={{ label: ok ? "Send another enquiry" : "Try again", onClick: () => setStatus("idle") }}
+      />
     );
   }
 
@@ -101,12 +105,6 @@ export default function EnquiryForm({ source = "Website enquiry", withSubject = 
           required
         />
       </label>
-
-      {status === "error" && (
-        <p className="m-form-error" role="alert">
-          <AlertCircle size={16} /> {error}
-        </p>
-      )}
 
       <button type="submit" className="m-btn m-btn-primary m-btn-block" disabled={status === "sending"}>
         {status === "sending" ? (
